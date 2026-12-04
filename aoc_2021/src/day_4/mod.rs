@@ -57,7 +57,7 @@ impl BingoCard {
         self.numbers
             .iter()
             .flat_map(|row| row.iter())
-            .filter_map(|space| Some(space.number).filter(|_| space.unmarked()))
+            .filter_map(|space| space.unmarked().then_some(space.number))
             .collect()
     }
 }
