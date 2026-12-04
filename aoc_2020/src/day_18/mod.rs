@@ -162,8 +162,8 @@ impl Expr {
     fn eval(&self) -> u64 {
         match self {
             &Self::Val(v) => v,
-            Self::Add(box [left, right]) => left.eval() + right.eval(),
-            Self::Mul(box [left, right]) => left.eval() * right.eval(),
+            Self::Add([left, right]) => left.eval() + right.eval(),
+            Self::Mul([left, right]) => left.eval() * right.eval(),
         }
     }
 
