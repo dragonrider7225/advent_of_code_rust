@@ -114,10 +114,9 @@ fn part2(input: &mut dyn BufRead) -> io::Result<u32> {
             (row.saturating_sub(1)..(row.saturating_add(2)).min(numbers.len())).for_each(|row| {
                 part_numbers.extend(numbers[row].iter().cloned().filter_map(
                     |(number, number_span)| {
-                        Some(number).filter(|_| {
-                            number_span.start <= *part_neighborhood.end()
-                                && *part_neighborhood.start() < number_span.end
-                        })
+                        (number_span.start <= *part_neighborhood.end()
+                            && *part_neighborhood.start() < number_span.end)
+                            .then_some(number)
                     },
                 ));
             });

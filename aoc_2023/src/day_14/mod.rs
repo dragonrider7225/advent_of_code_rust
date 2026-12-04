@@ -249,7 +249,7 @@ fn part2(input: &mut dyn BufRead) -> io::Result<usize> {
             println!("Final state is equivalent to state after {final_offset} cycles");
             platform = cache
                 .into_iter()
-                .find_map(|(p, i)| Some(p).filter(|_| i == final_offset))
+                .find_map(|(p, i)| (i == final_offset).then_some(p))
                 .expect("Skipped a cycle");
             break;
         } else {

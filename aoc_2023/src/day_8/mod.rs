@@ -81,7 +81,7 @@ impl Graph {
                                 .iter()
                                 .skip(cycle_idx)
                                 .enumerate()
-                                .filter_map(|(idx, node)| Some(idx).filter(|_| node.1[2] == b'Z'))
+                                .filter_map(|(idx, node)| (node.1[2] == b'Z').then_some(idx))
                                 .collect(),
                         };
                     } else {

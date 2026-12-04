@@ -54,7 +54,7 @@ fn part1(input: &mut dyn BufRead) -> io::Result<usize> {
         .enumerate()
         .fold(vec![], |mut acc, (row_idx, row)| {
             acc.extend(row.into_iter().enumerate().filter_map(|(col_idx, pixel)| {
-                Some((row_idx, col_idx)).filter(|_| matches!(pixel, Pixel::Galaxy))
+                matches!(pixel, Pixel::Galaxy).then_some((row_idx, col_idx))
             }));
             acc
         });
@@ -101,7 +101,7 @@ fn part2(input: &mut dyn BufRead, scale_factor: usize) -> io::Result<usize> {
         .enumerate()
         .fold(vec![], |mut acc, (row_idx, row)| {
             acc.extend(row.into_iter().enumerate().filter_map(|(col_idx, pixel)| {
-                Some((row_idx, col_idx)).filter(|_| matches!(pixel, Pixel::Galaxy))
+                matches!(pixel, Pixel::Galaxy).then_some((row_idx, col_idx))
             }));
             acc
         });

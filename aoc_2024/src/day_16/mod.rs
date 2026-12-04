@@ -244,7 +244,7 @@ impl TryFrom<Vec<Vec<Tile>>> for Map {
             .enumerate()
             .find_map(|(row_idx, row)| {
                 row.iter().enumerate().find_map(|(col_idx, tile)| {
-                    Some(Point2D::at(col_idx, row_idx)).filter(|_| matches!(tile, Tile::Start))
+                    matches!(tile, Tile::Start).then_some(Point2D::at(col_idx, row_idx))
                 })
             })
             .ok_or("Missing start tile")?;
@@ -253,7 +253,7 @@ impl TryFrom<Vec<Vec<Tile>>> for Map {
             .enumerate()
             .find_map(|(row_idx, row)| {
                 row.iter().enumerate().find_map(|(col_idx, tile)| {
-                    Some(Point2D::at(col_idx, row_idx)).filter(|_| matches!(tile, Tile::End))
+                    matches!(tile, Tile::End).then_some(Point2D::at(col_idx, row_idx))
                 })
             })
             .ok_or("Missing end tile")?;

@@ -30,9 +30,9 @@ impl Display for Packet {
             Self::Int(x) => write!(f, "{x}"),
             Self::List(xs) => match xs.len() {
                 0 => write!(f, "[]"),
-                1 => write!(f, "[{}]", &xs[0]),
+                1 => write!(f, "[{}]", xs[0]),
                 n => {
-                    write!(f, "[{}", &xs[0])?;
+                    write!(f, "[{}", xs[0])?;
                     for packet in &xs[1..n] {
                         write!(f, ",{packet}")?;
                     }

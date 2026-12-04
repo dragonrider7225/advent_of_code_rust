@@ -133,10 +133,6 @@ fn part2(input: &mut dyn BufRead) -> io::Result<usize> {
     let mut count = 0;
     for row_idx in 1..(word_search.lines.len() - 1) {
         let row = &word_search.lines[row_idx];
-        #[expect(
-            clippy::needless_range_loop,
-            reason = "The suggested form is needlessly complex"
-        )]
         for col_idx in 1..(row.len() - 1) {
             if matches!(row[col_idx], Letter::A) {
                 count += [

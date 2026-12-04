@@ -64,7 +64,7 @@ impl RatioGenerator {
         for _ in self.by_ref() {}
         self.current_set
             .into_iter()
-            .filter_map(|x| Some(x.1).filter(|_| !x.0))
+            .filter_map(|x| (!x.0).then_some(x.1))
             .collect()
     }
 }

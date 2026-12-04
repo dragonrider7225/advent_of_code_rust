@@ -60,7 +60,7 @@ impl Warehouse {
             .enumerate()
             .find_map(|(row_idx, row)| {
                 row.iter().enumerate().find_map(|(col_idx, tile)| {
-                    Some(Point2D::at(col_idx, row_idx)).filter(|_| matches!(tile, Tile::Robot))
+                    matches!(tile, Tile::Robot).then_some(Point2D::at(col_idx, row_idx))
                 })
             })
             .ok_or("Warehouse does not contain robot")?;
@@ -133,7 +133,7 @@ impl Warehouse {
     fn gps_coordinates(&self) -> impl Iterator<Item = usize> {
         self.map.iter().enumerate().flat_map(|(row_idx, row)| {
             row.iter().enumerate().filter_map(move |(col_idx, tile)| {
-                Some(100 * row_idx + col_idx).filter(|_| matches!(tile, Tile::Box))
+                matches!(tile, Tile::Box).then_some(100 * row_idx + col_idx)
             })
         })
     }
@@ -308,7 +308,7 @@ impl WideWarehouse {
     fn gps_coordinates(&self) -> impl Iterator<Item = usize> {
         self.map.iter().enumerate().flat_map(|(row_idx, row)| {
             row.iter().enumerate().filter_map(move |(col_idx, tile)| {
-                Some(100 * row_idx + col_idx).filter(|_| matches!(tile, Tile::CrateLeft))
+                matches!(tile, Tile::CrateLeft).then_some(100 * row_idx + col_idx)
             })
         })
     }
