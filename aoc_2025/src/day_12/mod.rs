@@ -89,7 +89,7 @@ struct Present {
 impl Present {
     fn parse_prefix(lines: impl Iterator<Item = (usize, io::Result<String>)>) -> io::Result<Self> {
         lines
-            .take_while(|(_, line)| line.as_ref().map_or_else(|_| true, |line| !line.is_empty()))
+            .take_while(|(_, line)| line.as_ref().map_or(true, |line| !line.is_empty()))
             .enumerate()
             .map(|(row_number, (line_num, line))| {
                 line.and_then(|line| {
