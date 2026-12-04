@@ -34,12 +34,12 @@ impl UnnamedRule {
                 Self::Literal(s) => iter::once(s.len())
                     .filter(|&len| len <= max_length)
                     .collect::<HashSet<_>>(),
-                Self::Branch(box [left, right]) => left
+                Self::Branch([left, right]) => left
                     .length(rules, lengths, max_length)
                     .into_iter()
                     .chain(right.length(rules, lengths, max_length))
                     .collect(),
-                Self::Sequence(box parts) => {
+                Self::Sequence(parts) => {
                     let mut res = [0].iter().copied().collect::<HashSet<_>>();
                     let mut min_consumed = 0;
                     for part in parts {
@@ -79,10 +79,10 @@ impl UnnamedRule {
     ) -> bool {
         match self {
             Self::Literal(literal) => s == literal,
-            Self::Branch(box [left, right]) => {
+            Self::Branch([left, right]) => {
                 left.matches(s, rules, lengths) || right.matches(s, rules, lengths)
             }
-            Self::Sequence(box parts) => {
+            Self::Sequence(parts) => {
                 fn slice_matches(
                     parts: &[UnnamedRule],
                     s: &str,
