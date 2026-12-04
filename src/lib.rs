@@ -20,6 +20,7 @@ fn run_year(year: u32, day: Option<u32>) -> io::Result<()> {
         2023 => aoc_2023::run_day(day_prompt()?),
         2024 => aoc_2024::run_day(day_prompt()?),
         2025 => aoc_2025::run_day(day_prompt()?),
+        2026 => aoc_2026::run_day(day_prompt()?),
         _ => unimplemented!("Year {}", year),
     }
 }
