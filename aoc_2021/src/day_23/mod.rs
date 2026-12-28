@@ -221,9 +221,9 @@ impl AStarState for State {
             #[allow(clippy::needless_range_loop)]
             for room_number in 0..self.rooms.len() {
                 let entrance = ENTRANCES[room_number];
-                // Can't move through other amphipods.
+                // Can't move through other amphipods. Neither range contains `i` itself.
                 if (entrance..i)
-                    .chain(i..entrance)
+                    .chain(i + 1..entrance)
                     .any(|i| self.hallway[i].is_some())
                 {
                     continue;
@@ -911,7 +911,26 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "A* not implemented correctly"]
+    #[ignore]
+    fn test_hallway_amphipod_moves_into_room_on_either_side() {
+        for (i, distance) in [(3, 5), (5, 3), (7, 3), (9, 5)] {
+            let mut s = State {
+                rooms: [Amphipod::A, Amphipod::B, Amphipod::C, Amphipod::D].map(|desired| Room {
+                    desired,
+                    contents: RoomContents::Empty,
+                }),
+                hallway: [None; 11],
+            };
+            s.hallway[i] = Some(Amphipod::C);
+            let mut expected = s.clone();
+            expected.hallway[i] = None;
+            expected.rooms[2].contents = RoomContents::Single(Amphipod::C);
+            assert_eq!(vec![(distance * 100, expected)], s.neighbors());
+        }
+    }
+
+    #[test]
+    #[ignore]
     fn test_part1() -> io::Result<()> {
         let expected = 12_521;
         let actual = part1(&mut Cursor::new(TEST_DATA))?;

@@ -2,13 +2,16 @@ use std::{
     collections::HashMap,
     fmt::{Debug, Display},
     hash::Hash,
-    io::{self, Write},
     ops::Add,
 };
 
 /// Runs the A* search algorithm on `initial_state` using `heuristic` to estimate the remaining
 /// distance. If this function returns `None`, then there is no path from `initial_state` to a
 /// state for which `heuristic` returns 0.
+///
+/// The result is only guaranteed to be the shortest distance if `heuristic` is consistent, i.e. if
+/// moving from one state to a neighbor never lowers it by more than the distance between them.
+/// States that have already been completed are not visited again.
 ///
 /// # Type parameters
 /// `S` is the type of the states.
@@ -25,7 +28,6 @@ where
     H: Heuristic<S, O>,
     O: Default + PartialEq,
 {
-    writeln!(io::stderr().lock(), "This implementation of the A* algorithm is not correct. Output is likely to be *near* the true answer but no guarantees are given.").expect("Coudln't write to stderr");
     let target_heuristic = O::default();
     let mut completed_states: HashMap<S, (Option<S>, D)> = HashMap::new();
     let mut states = HashMap::new();
