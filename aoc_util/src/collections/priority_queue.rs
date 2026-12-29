@@ -104,19 +104,34 @@ where
                 (Some((left_priority, _)), Some((right_priority, _)))
                     if left_priority > right_priority =>
                 {
-                    self.values.swap(idx, left_idx);
-                    idx = left_idx;
-                    continue;
+                    let (current_priority, _) = &self.values[idx];
+                    if left_priority > current_priority {
+                        self.values.swap(idx, left_idx);
+                        idx = left_idx;
+                        continue;
+                    } else {
+                        break;
+                    }
                 }
-                (Some(_), None) => {
-                    self.values.swap(idx, left_idx);
-                    idx = left_idx;
-                    continue;
+                (Some(_), Some((right_priority, _))) => {
+                    let (current_priority, _) = &self.values[idx];
+                    if right_priority > current_priority {
+                        self.values.swap(idx, right_idx);
+                        idx = right_idx;
+                        continue;
+                    } else {
+                        break;
+                    }
                 }
-                (Some(_), Some(_)) => {
-                    self.values.swap(idx, right_idx);
-                    idx = right_idx;
-                    continue;
+                (Some((left_priority, _)), None) => {
+                    let (current_priority, _) = &self.values[idx];
+                    if left_priority > current_priority {
+                        self.values.swap(idx, left_idx);
+                        idx = left_idx;
+                        continue;
+                    } else {
+                        break;
+                    }
                 }
                 (None, Some(_)) => unreachable!("There cannot be holes in a Vec"),
                 (None, None) => break,
