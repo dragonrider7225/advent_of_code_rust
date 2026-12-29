@@ -279,4 +279,14 @@ mod tests {
         }
         assert_eq!(queue.pop(), None);
     }
+
+    #[test]
+    fn reordering_stops_before_leaf() {
+        // Test provided by DoctOSr in #48
+        let mut queue = PriorityQueue::from_iter([3, 1, 2].into_iter().map(|x| (x, x)));
+        for i in (1..4).rev() {
+            assert_eq!(queue.pop(), Some(i));
+        }
+        assert_eq!(queue.pop(), None);
+    }
 }
