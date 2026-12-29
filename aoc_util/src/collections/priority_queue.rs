@@ -104,21 +104,36 @@ where
                 (Some((left_priority, _)), Some((right_priority, _)))
                     if left_priority > right_priority =>
                 {
-                    self.values.swap(idx, left_idx);
-                    idx = left_idx;
-                    continue;
+                    let (current_priority, _) = &self.values[idx];
+                    if left_priority > current_priority {
+                        self.values.swap(idx, left_idx);
+                        idx = left_idx;
+                        continue;
+                    } else {
+                        break;
+                    }
                 }
-                (Some(_), None) => {
-                    self.values.swap(idx, left_idx);
-                    idx = left_idx;
-                    continue;
+                (Some(_), Some((right_priority, _))) => {
+                    let (current_priority, _) = &self.values[idx];
+                    if right_priority > current_priority {
+                        self.values.swap(idx, right_idx);
+                        idx = right_idx;
+                        continue;
+                    } else {
+                        break;
+                    }
                 }
-                (Some(_), Some(_)) => {
-                    self.values.swap(idx, right_idx);
-                    idx = right_idx;
-                    continue;
+                (Some((left_priority, _)), None) => {
+                    let (current_priority, _) = &self.values[idx];
+                    if left_priority > current_priority {
+                        self.values.swap(idx, left_idx);
+                        idx = left_idx;
+                        continue;
+                    } else {
+                        break;
+                    }
                 }
-                (None, Some(_)) => unreachable!(),
+                (None, Some(_)) => unreachable!("There cannot be holes in a Vec"),
                 (None, None) => break,
             }
         }
@@ -275,6 +290,16 @@ mod tests {
             values: Vec::from_iter([9, 8, 6, 5, 7, 3, 1, 4, 0, 2].into_iter().map(|x| (x, x))),
         };
         for i in (0..10).rev() {
+            assert_eq!(queue.pop(), Some(i));
+        }
+        assert_eq!(queue.pop(), None);
+    }
+
+    #[test]
+    fn reordering_stops_before_leaf() {
+        // Test provided by DoctOSr in #48
+        let mut queue = PriorityQueue::from_iter([3, 1, 2].into_iter().map(|x| (x, x)));
+        for i in (1..4).rev() {
             assert_eq!(queue.pop(), Some(i));
         }
         assert_eq!(queue.pop(), None);

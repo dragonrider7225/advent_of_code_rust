@@ -364,9 +364,9 @@ pub(super) fn run() -> io::Result<()> {
     }
     {
         println!("Year 2023 Day 17 Part 2");
-        println!("823 is too high on my input");
-        println!("According to git@github.com:PhunkyBob/adventofcode.git, the correct answer for my input is 822");
-        println!("I don't understand where the off-by-one error comes from, since my code works correctly on the examples");
+        // println!("823 is too high on my input");
+        // println!("According to git@github.com:PhunkyBob/adventofcode.git, the correct answer for my input is 822");
+        // println!("I don't understand where the off-by-one error comes from, since my code works correctly on the examples");
         println!(
             "{}",
             part2(&mut BufReader::new(File::open("2023_17.txt")?))?
