@@ -118,7 +118,7 @@ where
                     idx = right_idx;
                     continue;
                 }
-                (None, Some(_)) => unreachable!(),
+                (None, Some(_)) => unreachable!("There cannot be holes in a Vec"),
                 (None, None) => break,
             }
         }
